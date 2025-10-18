@@ -1,0 +1,197 @@
+/* Genel Sayfa Stilleri */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex; /* Yan menü ve ana içeriği yan yana koymak için */
+    gap: 20px; /* Aralarına boşluk koyar */
+}
+
+/* ============ YAN MENÜ STİLLERİ ============ */
+.yan-menu {
+    flex-basis: 20%; /* Toplam genişliğin %20'sini alsın */
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.yan-menu h3 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.yan-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.yan-menu ul li {
+    position: relative; /* Alt menülerin pozisyonu için gerekli */
+    border-bottom: 1px solid #eee;
+}
+
+.yan-menu ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+}
+
+.yan-menu ul li a:hover {
+    background-color: #f0f0f0;
+}
+
+/* YAN MENÜ UYGULAMASI: Alt Menüler (Başlangıçta Gizli) */
+.yan-menu ul ul {
+    display: none; /* Alt menüleri gizle */
+    position: absolute;
+    left: 100%; /* Ana menünün tam sağına yerleştir */
+    top: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    width: 200px; /* Alt menü genişliği */
+    z-index: 100;
+}
+
+/* YAN MENÜ UYGULAMASI: Mouse üzerine gelince alt menüyü göster */
+.yan-menu ul li:hover > ul {
+    display: block;
+}
+
+
+/* ============ ANA İÇERİK STİLLERİ ============ */
+.ana-icerik {
+    flex-basis: 80%; /* Toplam genişliğin %80'ini alsın */
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+}
+
+.banner img {
+    width: 100%;
+    display: block;
+}
+
+/* ============ ÜST RESİM UYGULAMASI (Galeri) ============ */
+.galeri {
+    display: flex;
+    padding: 15px;
+    border-bottom: 2px solid #007bff; /* Mavi ayırıcı çizgi */
+}
+
+.galeri .buyuk-resim {
+    flex-basis: 70%;
+    padding-right: 15px;
+}
+
+.galeri .buyuk-resim img {
+    width: 100%;
+    border: 1px solid #ccc;
+}
+
+.galeri .kucuk-resimler {
+    flex-basis: 30%;
+    display: flex;
+    flex-direction: column; /* Küçük resimleri alt alta sırala */
+    gap: 5px;
+}
+
+.galeri .kucuk-resimler img {
+    width: 100%;
+    border: 1px solid #ccc;
+    cursor: pointer; /* Tıklanabilir olduğunu göster */
+}
+
+/* ÜST RESİM UYGULAMASI: Mouse üzerine gelince opaklık ver */
+.galeri .kucuk-resimler img:hover {
+    opacity: 0.7;
+    border-color: #007bff;
+}
+
+/* ============ YAPRAK UYGULAMASI (Sekmeler) ============ */
+.sekmeler {
+    padding: 15px;
+}
+
+.sekme-basliklari {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    border-bottom: 2px solid #ddd;
+}
+
+.sekme-basliklari li {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    margin-right: 5px;
+    border-radius: 5px 5px 0 0;
+}
+
+/* YAPRAK UYGULAMASI: Mouse üzerine gelince renk değiştir */
+.sekme-basliklari li:hover {
+    background-color: #e0e0e0;
+}
+
+/* Aktif olan sekme başlığı */
+.sekme-basliklari li.aktif {
+    background-color: #fff;
+    border-bottom: 2px solid #fff; /* Alttaki ana çizgiyi ezmek için */
+    position: relative;
+    top: 2px; /* Aşağı kaydırıp çizgiyle birleşmiş gibi göster */
+}
+
+/* Sekme içerik panelleri */
+.sekme-icerikleri {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+/* YAPRAK UYGULAMASI: İçerik Panelleri (Başlangıçta Gizli) */
+.tab-icerik {
+    display: none;
+}
+
+/* Aktif olan içerik paneli */
+.tab-icerik.aktif {
+    display: flex; /* Ürünleri yan yana göstermek için */
+    flex-wrap: wrap; /* Sığmazsa alta atsın */
+    gap: 15px;
+}
+
+/* Sekme içindeki ürün kutuları */
+.urun-kutusu {
+    flex-basis: calc(33.333% - 15px); /* Her sırada 3 ürün olsun */
+    text-align: center;
+    border: 1px solid #eee;
+    padding: 10px;
+    box-sizing: border-box; /* Padding ve border genişliği etkilemesin */
+}
+
+.urun-kutusu img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.urun-kutusu p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.urun-kutusu span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #cc0000;
+}
